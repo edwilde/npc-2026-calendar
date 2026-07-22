@@ -3,67 +3,971 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NPC 2026 Calendar</title>
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>NPC 2026 · Calendar</title>
+<meta name="description" content="Subscribe to every 2026 NPC fixture — all 70 matches of provincial rugby's 50th season — in one calendar feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; }
+  :root {
+    /* navy field, neutrals tinted toward the brand hue (260) */
+    --field:      oklch(0.185 0.030 260);
+    --field-2:    oklch(0.220 0.032 260);
+    --surface:    oklch(0.255 0.034 260);
+    --surface-2:  oklch(0.300 0.036 260);
+    --line:       oklch(0.360 0.030 260);
+    --line-soft:  oklch(0.300 0.028 260);
+    --ink:        oklch(0.965 0.008 260);
+    --ink-dim:    oklch(0.790 0.028 260);
+    --ink-faint:  oklch(0.660 0.026 260);
+    --gold:       oklch(0.815 0.150 85);
+    --gold-dim:   oklch(0.720 0.130 85);
+
+    --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px;
+    --space-xl: 24px; --space-2xl: 32px; --space-3xl: 48px; --space-4xl: 72px;
+    --measure: 66ch;
+    --edge: clamp(20px, 5vw, 56px);
+    --wrap: 1080px;
+  }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; padding: 2.5rem 1.25rem; line-height: 1.55;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    max-width: 640px; margin-inline: auto;
-    background: #fff; color: #14213d;
+    margin: 0;
+    background: var(--field);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: clamp(15px, 0.6vw + 13.5px, 17px);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  @media (prefers-color-scheme: dark) {
-    body { background: #0d1424; color: #e8ecf5; }
-    a.btn { background: #4f7cff; }
-    code, pre { background: #1a2338; }
-    .card { border-color: #2a3550; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--edge); }
+
+  a { color: var(--gold); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px;
   }
-  h1 { font-size: 1.7rem; margin: 0 0 .25rem; }
-  .sub { opacity: .7; margin: 0 0 2rem; }
-  a.btn {
-    display: inline-block; background: #14213d; color: #fff; text-decoration: none;
-    padding: .7rem 1.2rem; border-radius: 8px; font-weight: 600; margin: .3rem .3rem .3rem 0;
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(var(--space-3xl), 9vw, 104px) var(--space-2xl); }
+  .eyebrow {
+    font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin: 0 0 var(--space-lg);
+    display: flex; align-items: center; gap: var(--space-md);
   }
-  code, pre { background: #f0f2f7; border-radius: 6px; }
-  code { padding: .15em .4em; font-size: .9em; }
-  pre { padding: .8rem 1rem; overflow-x: auto; }
-  .card { border: 1px solid #dde1ea; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
-  ol { padding-left: 1.2rem; }
-  footer { margin-top: 2.5rem; font-size: .85rem; opacity: .6; }
+  .eyebrow::after { content: ""; height: 1px; flex: 1; background: var(--line-soft); max-width: 140px; }
+  h1 {
+    font-family: "Anton", "Archivo", sans-serif; font-weight: 400;
+    font-size: clamp(4.5rem, 20vw, 15rem); line-height: 0.82;
+    letter-spacing: 0.005em; margin: 0; text-transform: uppercase;
+  }
+  h1 .yr { display: block; color: var(--gold); }
+  .lede {
+    max-width: 46ch; margin: var(--space-xl) 0 0; color: var(--ink-dim);
+    font-size: clamp(1.05rem, 0.6vw + 0.95rem, 1.35rem); line-height: 1.5;
+  }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Subscribe panel ---------- */
+  .subscribe {
+    margin-top: var(--space-3xl);
+    background: linear-gradient(180deg, var(--surface), var(--field-2));
+    border: 1px solid var(--line); border-radius: 14px;
+    padding: clamp(var(--space-xl), 3vw, var(--space-3xl));
+    display: grid; gap: var(--space-xl);
+  }
+  .subscribe h2 { margin: 0; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; }
+  .url-row { display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: stretch; }
+  .url {
+    flex: 1 1 320px; min-width: 0;
+    display: flex; align-items: center;
+    background: var(--field); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 9px;
+    padding: var(--space-md) var(--space-lg);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em;
+    text-decoration: none; overflow-x: auto; white-space: nowrap; scrollbar-width: thin;
+  }
+  .copy {
+    flex: 0 0 auto; cursor: pointer;
+    background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 600;
+    border: 1px solid var(--line); border-radius: 9px; padding: var(--space-md) var(--space-lg);
+    display: inline-flex; align-items: center; gap: var(--space-sm);
+    transition: background .18s ease, transform .18s ease;
+  }
+  .copy:hover { background: var(--line); }
+  .copy:active { transform: translateY(1px); }
+  .copy[data-copied="true"] { color: var(--gold); }
+
+  .actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--space-sm);
+    min-height: 48px; padding: 0 var(--space-xl); border-radius: 9px;
+    font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; transition: transform .18s ease, background .18s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn--primary { background: var(--gold); color: oklch(0.20 0.03 260); }
+  .btn--primary:hover { background: var(--gold-dim); }
+  .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn--ghost:hover { background: var(--surface-2); }
+  .note { margin: 0; color: var(--ink-dim); font-size: 0.92rem; max-width: 58ch; }
+
+  /* ---------- How to add ---------- */
+  .how { padding-block: var(--space-4xl); }
+  .how > h2, .board > h2 {
+    font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: 0.01em; margin: 0 0 var(--space-xl); line-height: 1;
+  }
+  .apps { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+  details {
+    background: var(--field-2); border: 1px solid var(--line-soft); border-radius: 11px;
+    padding: var(--space-lg) var(--space-xl);
+  }
+  details[open] { border-color: var(--line); }
+  summary {
+    cursor: pointer; font-weight: 600; list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .plus { color: var(--gold); font-size: 1.4rem; line-height: 1; transition: transform .2s ease; }
+  details[open] summary .plus { transform: rotate(45deg); }
+  details ol { margin: var(--space-lg) 0 0; padding-left: 1.25em; color: var(--ink-dim); display: grid; gap: var(--space-xs); }
+  details code { background: var(--surface); color: var(--ink); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.9em; }
+
+  /* ---------- Fixtures board ---------- */
+  .board { padding-bottom: var(--space-4xl); }
+  .board-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; }
+  .board-head p { color: var(--ink-dim); margin: 0 0 var(--space-xl); }
+  .round { margin-top: var(--space-2xl); }
+  .round-bar {
+    display: flex; align-items: baseline; gap: var(--space-md);
+    padding-bottom: var(--space-sm); margin-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--line);
+  }
+  .round-no { font-family: "Anton", sans-serif; font-size: 1.15rem; color: var(--gold); letter-spacing: 0.03em; }
+  .round-name { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; }
+  .round-dates { margin-left: auto; color: var(--ink-faint); font-size: 0.82rem; letter-spacing: 0.02em; }
+
+  .fixture {
+    display: grid; align-items: center; gap: var(--space-md);
+    grid-template-columns: 8.5rem 1fr 12rem;
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .fixture:hover { background: color-mix(in oklab, var(--surface) 45%, transparent); }
+  .when { color: var(--ink-dim); font-size: 0.86rem; line-height: 1.3; }
+  .when .d { color: var(--ink); font-weight: 600; display: block; }
+  .match { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-md); }
+  .team { font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; font-size: 0.98rem; padding-bottom: 3px; border-bottom: 3px solid var(--c, var(--line)); width: fit-content; }
+  .team.home { justify-self: end; text-align: right; }
+  .team.away { justify-self: start; text-align: left; }
+  .vs {
+    flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center;
+    background: var(--field-2); border: 1px solid var(--line);
+    clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
+    font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); text-transform: lowercase;
+  }
+  .venue { color: var(--ink-faint); font-size: 0.82rem; line-height: 1.3; text-align: right; }
+  .venue .city { color: var(--ink-dim); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding-block: var(--space-2xl) var(--space-4xl); color: var(--ink-faint); font-size: 0.86rem; }
+  footer a { color: var(--ink-dim); }
+
+  /* ---------- Motion ---------- */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .rise-2 { animation-delay: .08s; }
+  .rise-3 { animation-delay: .16s; }
+
+  @media (max-width: 680px) {
+    .fixture { grid-template-columns: 1fr; gap: var(--space-sm); padding: var(--space-lg) 0; }
+    .when { order: -1; font-size: 0.8rem; }
+    .venue { text-align: left; }
+    .match { grid-template-columns: 1fr auto 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; }
+    * { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
-  <h1>🏉 NPC 2026 Calendar</h1>
-  <p class="sub">All 70 fixtures of the 2026 Bunnings National Provincial Championship — the 50th season. Times are New Zealand local (Pacific/Auckland).</p>
+<div class="wrap">
 
-  <p>
-    <a class="btn" href="webcal://edwilde.github.io/npc-2026-calendar/npc-2026.ics">Subscribe in calendar</a>
-    <a class="btn" href="npc-2026.ics" style="background:#5a6478">Download .ics</a>
-  </p>
+  <header class="hero">
+    <p class="eyebrow rise">New Zealand Rugby · Fifty Years</p>
+    <h1 class="rise rise-2">NPC<span class="yr">2026</span></h1>
+    <p class="lede rise rise-3">The national provincial championship's 50th season. <b>All 70 fixtures</b>, from Waikato v Bay of Plenty to the final round — kept in one calendar feed you subscribe to once.</p>
 
-  <div class="card">
-    <strong>Subscription URL</strong>
-    <pre>https://edwilde.github.io/npc-2026-calendar/npc-2026.ics</pre>
-    <p style="margin:.5rem 0 0">Subscribe (rather than import) so all matches stay in their own calendar you can hide or remove in one go.</p>
-  </div>
+    <section class="subscribe rise rise-3" aria-labelledby="sub-h">
+      <h2 id="sub-h">Subscription feed</h2>
+      <div class="url-row">
+        <a class="url" id="feed" href="https://edwilde.github.io/npc-2026-calendar/npc-2026.ics">https://edwilde.github.io/npc-2026-calendar/npc-2026.ics</a>
+        <button class="copy" type="button" id="copy" aria-label="Copy subscription URL">
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <div class="actions">
+        <a class="btn btn--primary" href="webcal://edwilde.github.io/npc-2026-calendar/npc-2026.ics">Subscribe in calendar</a>
+        <a class="btn btn--ghost" href="npc-2026.ics" download>Download .ics</a>
+      </div>
+      <p class="note">Subscribing keeps every match in its own calendar you can toggle or remove in one go. Times are New Zealand local and adjust automatically for the September daylight-saving change.</p>
+    </section>
+  </header>
 
-  <h2 style="font-size:1.15rem">How to add it</h2>
-  <div class="card">
-    <strong>Apple Calendar (Mac)</strong>
-    <ol><li>File → New Calendar Subscription</li><li>Paste the URL above → Subscribe</li></ol>
-    <strong>Google Calendar</strong>
-    <ol><li>Other calendars → + → From URL</li><li>Paste the URL → Add calendar</li></ol>
-    <strong>Outlook</strong>
-    <ol><li>Add calendar → Subscribe from web</li><li>Paste the URL → Import</li></ol>
-    <strong>iPhone / iPad</strong>
-    <ol><li>Settings → Apps → Calendar → Calendar Accounts → Add Account → Other → Add Subscribed Calendar</li><li>Paste the URL</li></ol>
-  </div>
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">Add it in a minute</h2>
+    <div class="apps">
+      <details>
+        <summary>Apple Calendar (Mac) <span class="plus" aria-hidden="true">+</span></summary>
+        <ol><li>File → New Calendar Subscription</li><li>Paste the feed URL, then Subscribe</li></ol>
+      </details>
+      <details>
+        <summary>iPhone &amp; iPad <span class="plus" aria-hidden="true">+</span></summary>
+        <ol><li>Settings → Apps → Calendar → Calendar Accounts</li><li>Add Account → Other → Add Subscribed Calendar</li><li>Paste the feed URL</li></ol>
+      </details>
+      <details>
+        <summary>Google Calendar <span class="plus" aria-hidden="true">+</span></summary>
+        <ol><li>Other calendars → <code>+</code> → From URL</li><li>Paste the feed URL, then Add calendar</li></ol>
+      </details>
+      <details>
+        <summary>Outlook <span class="plus" aria-hidden="true">+</span></summary>
+        <ol><li>Add calendar → Subscribe from web</li><li>Paste the feed URL, then Import</li></ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="board-h">
+    <div class="board-head">
+      <h2 id="board-h">The full draw</h2>
+    </div>
+    <p>Ten rounds, fourteen unions, 30 July – 4 October 2026. Everything below is in the feed.</p>
+    <!--FIXTURES:START-->
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R1</span>
+        <span class="round-name">Round One</span>
+        <span class="round-dates">30 Jul – 2 Aug</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 30 Jul</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#e8402f">Waikato</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#4aa6e0">Bay of Plenty</span>
+        </div>
+        <div class="venue">FMG Stadium Waikato<br><span class="city">Hamilton</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 31 Jul</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#ef5a3c">Tasman</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#d1466a">North Harbour</span>
+        </div>
+        <div class="venue">Trafalgar Park<br><span class="city">Nelson</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 1 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#b5123f">Counties Manukau</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f5a623">Taranaki</span>
+        </div>
+        <div class="venue">Navigation Homes Stadium<br><span class="city">Pukekohe</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 1 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#93415d">Southland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f2b53b">Otago</span>
+        </div>
+        <div class="venue">Rugby Park<br><span class="city">Invercargill</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 1 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#e23b3b">Canterbury</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#3d7bd6">Auckland</span>
+        </div>
+        <div class="venue">One NZ Stadium<br><span class="city">Christchurch</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 2 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#7fc4ef">Northland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#17b890">Manawatū</span>
+        </div>
+        <div class="venue">Semenoff Stadium<br><span class="city">Whangārei</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 2 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f4d03f">Wellington</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#c9ccd6">Hawke's Bay</span>
+        </div>
+        <div class="venue">HNRY Stadium<br><span class="city">Wellington</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R2</span>
+        <span class="round-name">Round Two</span>
+        <span class="round-dates">6 Aug – 9 Aug</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 6 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#d1466a">North Harbour</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#b5123f">Counties Manukau</span>
+        </div>
+        <div class="venue">North Harbour Stadium<br><span class="city">Albany</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 6 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#f5a623">Taranaki</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e8402f">Waikato</span>
+        </div>
+        <div class="venue">Stadium Taranaki<br><span class="city">New Plymouth</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 8 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#3d7bd6">Auckland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f4d03f">Wellington</span>
+        </div>
+        <div class="venue">Eden Park<br><span class="city">Auckland</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 8 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#4aa6e0">Bay of Plenty</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#7fc4ef">Northland</span>
+        </div>
+        <div class="venue">Rotorua International Stadium<br><span class="city">Rotorua</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 8 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#c9ccd6">Hawke's Bay</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#ef5a3c">Tasman</span>
+        </div>
+        <div class="venue">McLean Park<br><span class="city">Napier</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 9 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f2b53b">Otago</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e23b3b">Canterbury</span>
+        </div>
+        <div class="venue">Forsyth Barr Stadium<br><span class="city">Dunedin</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 9 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#17b890">Manawatū</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#93415d">Southland</span>
+        </div>
+        <div class="venue">Central Energy Trust Arena<br><span class="city">Palmerston North</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R3</span>
+        <span class="round-name">Round Three</span>
+        <span class="round-dates">13 Aug – 16 Aug</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 13 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#f4d03f">Wellington</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#d1466a">North Harbour</span>
+        </div>
+        <div class="venue">HNRY Stadium<br><span class="city">Wellington</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 14 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#7fc4ef">Northland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f5a623">Taranaki</span>
+        </div>
+        <div class="venue">Semenoff Stadium<br><span class="city">Whangārei</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 15 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#e23b3b">Canterbury</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#4aa6e0">Bay of Plenty</span>
+        </div>
+        <div class="venue">One NZ Stadium<br><span class="city">Christchurch</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 15 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#3d7bd6">Auckland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#c9ccd6">Hawke's Bay</span>
+        </div>
+        <div class="venue">Eden Park<br><span class="city">Auckland</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 15 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#17b890">Manawatū</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f2b53b">Otago</span>
+        </div>
+        <div class="venue">Central Energy Trust Arena<br><span class="city">Palmerston North</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 16 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#93415d">Southland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e8402f">Waikato</span>
+        </div>
+        <div class="venue">Rugby Park<br><span class="city">Invercargill</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 16 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#b5123f">Counties Manukau</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#ef5a3c">Tasman</span>
+        </div>
+        <div class="venue">Navigation Homes Stadium<br><span class="city">Pukekohe</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R4</span>
+        <span class="round-name">Round Four</span>
+        <span class="round-dates">20 Aug – 23 Aug</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 20 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#e23b3b">Canterbury</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#7fc4ef">Northland</span>
+        </div>
+        <div class="venue">One NZ Stadium<br><span class="city">Christchurch</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 21 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#c9ccd6">Hawke's Bay</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#17b890">Manawatū</span>
+        </div>
+        <div class="venue">McLean Park<br><span class="city">Napier</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 22 Aug</span>13:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#ef5a3c">Tasman</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#93415d">Southland</span>
+        </div>
+        <div class="venue">Lansdowne Park<br><span class="city">Blenheim</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 22 Aug</span>17:35</div>
+        <div class="match">
+          <span class="team home" style="--c:#d1466a">North Harbour</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#3d7bd6">Auckland</span>
+        </div>
+        <div class="venue">North Harbour Stadium<br><span class="city">Albany</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 22 Aug</span>19:35</div>
+        <div class="match">
+          <span class="team home" style="--c:#4aa6e0">Bay of Plenty</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f5a623">Taranaki</span>
+        </div>
+        <div class="venue">Rotorua International Stadium<br><span class="city">Rotorua</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 23 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#e8402f">Waikato</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#b5123f">Counties Manukau</span>
+        </div>
+        <div class="venue">FMG Stadium Waikato<br><span class="city">Hamilton</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 23 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f2b53b">Otago</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f4d03f">Wellington</span>
+        </div>
+        <div class="venue">Forsyth Barr Stadium<br><span class="city">Dunedin</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R5</span>
+        <span class="round-name">Round Five</span>
+        <span class="round-dates">27 Aug – 30 Aug</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 27 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#93415d">Southland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#c9ccd6">Hawke's Bay</span>
+        </div>
+        <div class="venue">Rugby Park<br><span class="city">Invercargill</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 28 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#3d7bd6">Auckland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#4aa6e0">Bay of Plenty</span>
+        </div>
+        <div class="venue">Eden Park<br><span class="city">Auckland</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 29 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f5a623">Taranaki</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e23b3b">Canterbury</span>
+        </div>
+        <div class="venue">Stadium Taranaki<br><span class="city">New Plymouth</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 29 Aug</span>19:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f2b53b">Otago</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e8402f">Waikato</span>
+        </div>
+        <div class="venue">Forsyth Barr Stadium<br><span class="city">Dunedin</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 29 Aug</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#17b890">Manawatū</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#d1466a">North Harbour</span>
+        </div>
+        <div class="venue">Central Energy Trust Arena<br><span class="city">Palmerston North</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 30 Aug</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f4d03f">Wellington</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#b5123f">Counties Manukau</span>
+        </div>
+        <div class="venue">HNRY Stadium<br><span class="city">Wellington</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 30 Aug</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#7fc4ef">Northland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#ef5a3c">Tasman</span>
+        </div>
+        <div class="venue">Semenoff Stadium<br><span class="city">Whangārei</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R6</span>
+        <span class="round-name">Round Six</span>
+        <span class="round-dates">3 Sep – 6 Sep</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 3 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#f5a623">Taranaki</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#3d7bd6">Auckland</span>
+        </div>
+        <div class="venue">Stadium Taranaki<br><span class="city">New Plymouth</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 4 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#c9ccd6">Hawke's Bay</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f2b53b">Otago</span>
+        </div>
+        <div class="venue">McLean Park<br><span class="city">Napier</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 5 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#4aa6e0">Bay of Plenty</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#17b890">Manawatū</span>
+        </div>
+        <div class="venue">Tauranga Domain<br><span class="city">Tauranga</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 5 Sep</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#ef5a3c">Tasman</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f4d03f">Wellington</span>
+        </div>
+        <div class="venue">Lansdowne Park<br><span class="city">Blenheim</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 5 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#e8402f">Waikato</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e23b3b">Canterbury</span>
+        </div>
+        <div class="venue">FMG Stadium Waikato<br><span class="city">Hamilton</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 6 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#b5123f">Counties Manukau</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#93415d">Southland</span>
+        </div>
+        <div class="venue">Navigation Homes Stadium<br><span class="city">Pukekohe</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 6 Sep</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#d1466a">North Harbour</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#7fc4ef">Northland</span>
+        </div>
+        <div class="venue">North Harbour Stadium<br><span class="city">Albany</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R7</span>
+        <span class="round-name">Round Seven</span>
+        <span class="round-dates">10 Sep – 13 Sep</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 10 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#17b890">Manawatū</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f5a623">Taranaki</span>
+        </div>
+        <div class="venue">Central Energy Trust Arena<br><span class="city">Palmerston North</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 11 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#f2b53b">Otago</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#ef5a3c">Tasman</span>
+        </div>
+        <div class="venue">Forsyth Barr Stadium<br><span class="city">Dunedin</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 12 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#3d7bd6">Auckland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#b5123f">Counties Manukau</span>
+        </div>
+        <div class="venue">Eden Park<br><span class="city">Auckland</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 12 Sep</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#7fc4ef">Northland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e8402f">Waikato</span>
+        </div>
+        <div class="venue">Semenoff Stadium<br><span class="city">Whangārei</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 12 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#e23b3b">Canterbury</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f4d03f">Wellington</span>
+        </div>
+        <div class="venue">One NZ Stadium<br><span class="city">Christchurch</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 13 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#c9ccd6">Hawke's Bay</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#d1466a">North Harbour</span>
+        </div>
+        <div class="venue">McLean Park<br><span class="city">Napier</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 13 Sep</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#93415d">Southland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#4aa6e0">Bay of Plenty</span>
+        </div>
+        <div class="venue">Rugby Park<br><span class="city">Invercargill</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R8</span>
+        <span class="round-name">Round Eight</span>
+        <span class="round-dates">17 Sep – 20 Sep</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 17 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#b5123f">Counties Manukau</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f2b53b">Otago</span>
+        </div>
+        <div class="venue">Navigation Homes Stadium<br><span class="city">Pukekohe</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 18 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#ef5a3c">Tasman</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#3d7bd6">Auckland</span>
+        </div>
+        <div class="venue">Trafalgar Park<br><span class="city">Nelson</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 19 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#4aa6e0">Bay of Plenty</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#c9ccd6">Hawke's Bay</span>
+        </div>
+        <div class="venue">Tauranga Domain<br><span class="city">Tauranga</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 19 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#e8402f">Waikato</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#17b890">Manawatū</span>
+        </div>
+        <div class="venue">FMG Stadium Waikato<br><span class="city">Hamilton</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 19 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#f4d03f">Wellington</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#7fc4ef">Northland</span>
+        </div>
+        <div class="venue">HNRY Stadium<br><span class="city">Wellington</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 20 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#d1466a">North Harbour</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e23b3b">Canterbury</span>
+        </div>
+        <div class="venue">North Harbour Stadium<br><span class="city">Albany</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 20 Sep</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f5a623">Taranaki</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#93415d">Southland</span>
+        </div>
+        <div class="venue">Stadium Taranaki<br><span class="city">New Plymouth</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R9</span>
+        <span class="round-name">Round Nine</span>
+        <span class="round-dates">24 Sep – 27 Sep</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 24 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#ef5a3c">Tasman</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#4aa6e0">Bay of Plenty</span>
+        </div>
+        <div class="venue">Trafalgar Park<br><span class="city">Nelson</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 25 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#3d7bd6">Auckland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#17b890">Manawatū</span>
+        </div>
+        <div class="venue">Eden Park<br><span class="city">Auckland</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 26 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#7fc4ef">Northland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#b5123f">Counties Manukau</span>
+        </div>
+        <div class="venue">Semenoff Stadium<br><span class="city">Whangārei</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 26 Sep</span>19:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#e23b3b">Canterbury</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#93415d">Southland</span>
+        </div>
+        <div class="venue">One NZ Stadium<br><span class="city">Christchurch</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 26 Sep</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#d1466a">North Harbour</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f2b53b">Otago</span>
+        </div>
+        <div class="venue">North Harbour Stadium<br><span class="city">Albany</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 27 Sep</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f4d03f">Wellington</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e8402f">Waikato</span>
+        </div>
+        <div class="venue">HNRY Stadium<br><span class="city">Wellington</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 27 Sep</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#c9ccd6">Hawke's Bay</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f5a623">Taranaki</span>
+        </div>
+        <div class="venue">McLean Park<br><span class="city">Napier</span></div>
+      </div>
+    </div>
+    <div class="round">
+      <div class="round-bar">
+        <span class="round-no">R10</span>
+        <span class="round-name">Round Ten</span>
+        <span class="round-dates">1 Oct – 4 Oct</span>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Thu 1 Oct</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#f2b53b">Otago</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#3d7bd6">Auckland</span>
+        </div>
+        <div class="venue">Forsyth Barr Stadium<br><span class="city">Dunedin</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Fri 2 Oct</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#93415d">Southland</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#7fc4ef">Northland</span>
+        </div>
+        <div class="venue">Rugby Park<br><span class="city">Invercargill</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 3 Oct</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#17b890">Manawatū</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#e23b3b">Canterbury</span>
+        </div>
+        <div class="venue">Central Energy Trust Arena<br><span class="city">Palmerston North</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 3 Oct</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#b5123f">Counties Manukau</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#c9ccd6">Hawke's Bay</span>
+        </div>
+        <div class="venue">Navigation Homes Stadium<br><span class="city">Pukekohe</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sat 3 Oct</span>19:10</div>
+        <div class="match">
+          <span class="team home" style="--c:#e8402f">Waikato</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#ef5a3c">Tasman</span>
+        </div>
+        <div class="venue">FMG Stadium Waikato<br><span class="city">Hamilton</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 4 Oct</span>14:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#f5a623">Taranaki</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#f4d03f">Wellington</span>
+        </div>
+        <div class="venue">Stadium Taranaki<br><span class="city">New Plymouth</span></div>
+      </div>
+      <div class="fixture">
+        <div class="when"><span class="d">Sun 4 Oct</span>17:05</div>
+        <div class="match">
+          <span class="team home" style="--c:#4aa6e0">Bay of Plenty</span>
+          <span class="vs">v</span>
+          <span class="team away" style="--c:#d1466a">North Harbour</span>
+        </div>
+        <div class="venue">Tauranga Domain<br><span class="city">Tauranga</span></div>
+      </div>
+    </div>
+    <!--FIXTURES:END-->
+  </section>
 
   <footer>
-    Static schedule — not expected to change. Source and generator on
-    <a href="https://github.com/edwilde/npc-2026-calendar">GitHub</a>.
-    Fixtures published by New Zealand Rugby.
+    Static schedule — not expected to change. Source &amp; generator on <a href="https://github.com/edwilde/npc-2026-calendar">GitHub</a>. Fixtures published by New Zealand Rugby.
   </footer>
+
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy');
+    var url = document.getElementById('feed').getAttribute('href');
+    var label = btn.querySelector('.copy-label');
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(url).then(function () {
+        btn.setAttribute('data-copied', 'true');
+        label.textContent = 'Copied';
+        setTimeout(function () { btn.removeAttribute('data-copied'); label.textContent = 'Copy'; }, 1800);
+      });
+    });
+  })();
+</script>
 </body>
 </html>

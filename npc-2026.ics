@@ -6,7 +6,7 @@ METHOD:PUBLISH
 NAME:NPC 2026
 X-WR-CALNAME:NPC 2026
 X-WR-TIMEZONE:Pacific/Auckland
-X-WR-CALDESC:2026 Bunnings NPC fixtures (50th season)
+X-WR-CALDESC:2026 NPC fixtures — provincial rugby's 50th season
 BEGIN:VTIMEZONE
 TZID:Pacific/Auckland
 BEGIN:STANDARD

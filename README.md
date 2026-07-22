@@ -1,6 +1,6 @@
 # NPC 2026 Calendar
 
-An iCalendar feed for the **2026 Bunnings NPC** season (the 50th) — all 70 fixtures
+An iCalendar feed for the **2026 NPC** season (the 50th) — all 70 fixtures
 across 10 rounds, hosted on GitHub Pages so you can subscribe from any calendar app.
 
 ## Subscribe
