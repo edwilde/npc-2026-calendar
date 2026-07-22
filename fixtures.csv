@@ -1,0 +1,71 @@
+Round,Day,Date,Time,Home,Away,Venue,City
+1,Thursday,2026-07-30,19:10,Waikato,Bay of Plenty,FMG Stadium Waikato,Hamilton
+1,Friday,2026-07-31,19:10,Tasman,North Harbour,Trafalgar Park,Nelson
+1,Saturday,2026-08-01,14:05,Counties Manukau,Taranaki,Navigation Homes Stadium,Pukekohe
+1,Saturday,2026-08-01,17:05,Southland,Otago,Rugby Park,Invercargill
+1,Saturday,2026-08-01,19:10,Canterbury,Auckland,One NZ Stadium,Christchurch
+1,Sunday,2026-08-02,14:05,Northland,Manawatū,Semenoff Stadium,Whangārei
+1,Sunday,2026-08-02,17:05,Wellington,Hawke's Bay,HNRY Stadium,Wellington
+2,Thursday,2026-08-06,19:10,North Harbour,Counties Manukau,North Harbour Stadium,Albany
+2,Thursday,2026-08-06,19:10,Taranaki,Waikato,Stadium Taranaki,New Plymouth
+2,Saturday,2026-08-08,14:05,Auckland,Wellington,Eden Park,Auckland
+2,Saturday,2026-08-08,17:05,Bay of Plenty,Northland,Rotorua International Stadium,Rotorua
+2,Saturday,2026-08-08,19:10,Hawke's Bay,Tasman,McLean Park,Napier
+2,Sunday,2026-08-09,14:05,Otago,Canterbury,Forsyth Barr Stadium,Dunedin
+2,Sunday,2026-08-09,17:05,Manawatū,Southland,Central Energy Trust Arena,Palmerston North
+3,Thursday,2026-08-13,19:10,Wellington,North Harbour,HNRY Stadium,Wellington
+3,Friday,2026-08-14,19:10,Northland,Taranaki,Semenoff Stadium,Whangārei
+3,Saturday,2026-08-15,14:05,Canterbury,Bay of Plenty,One NZ Stadium,Christchurch
+3,Saturday,2026-08-15,17:05,Auckland,Hawke's Bay,Eden Park,Auckland
+3,Saturday,2026-08-15,19:10,Manawatū,Otago,Central Energy Trust Arena,Palmerston North
+3,Sunday,2026-08-16,14:05,Southland,Waikato,Rugby Park,Invercargill
+3,Sunday,2026-08-16,17:05,Counties Manukau,Tasman,Navigation Homes Stadium,Pukekohe
+4,Thursday,2026-08-20,19:10,Canterbury,Northland,One NZ Stadium,Christchurch
+4,Friday,2026-08-21,19:10,Hawke's Bay,Manawatū,McLean Park,Napier
+4,Saturday,2026-08-22,13:05,Tasman,Southland,Lansdowne Park,Blenheim
+4,Saturday,2026-08-22,17:35,North Harbour,Auckland,North Harbour Stadium,Albany
+4,Saturday,2026-08-22,19:35,Bay of Plenty,Taranaki,Rotorua International Stadium,Rotorua
+4,Sunday,2026-08-23,14:05,Waikato,Counties Manukau,FMG Stadium Waikato,Hamilton
+4,Sunday,2026-08-23,17:05,Otago,Wellington,Forsyth Barr Stadium,Dunedin
+5,Thursday,2026-08-27,19:10,Southland,Hawke's Bay,Rugby Park,Invercargill
+5,Friday,2026-08-28,19:10,Auckland,Bay of Plenty,Eden Park,Auckland
+5,Saturday,2026-08-29,14:05,Taranaki,Canterbury,Stadium Taranaki,New Plymouth
+5,Saturday,2026-08-29,19:05,Otago,Waikato,Forsyth Barr Stadium,Dunedin
+5,Saturday,2026-08-29,19:10,Manawatū,North Harbour,Central Energy Trust Arena,Palmerston North
+5,Sunday,2026-08-30,14:05,Wellington,Counties Manukau,HNRY Stadium,Wellington
+5,Sunday,2026-08-30,17:05,Northland,Tasman,Semenoff Stadium,Whangārei
+6,Thursday,2026-09-03,19:10,Taranaki,Auckland,Stadium Taranaki,New Plymouth
+6,Friday,2026-09-04,19:10,Hawke's Bay,Otago,McLean Park,Napier
+6,Saturday,2026-09-05,14:05,Bay of Plenty,Manawatū,Tauranga Domain,Tauranga
+6,Saturday,2026-09-05,17:05,Tasman,Wellington,Lansdowne Park,Blenheim
+6,Saturday,2026-09-05,19:10,Waikato,Canterbury,FMG Stadium Waikato,Hamilton
+6,Sunday,2026-09-06,14:05,Counties Manukau,Southland,Navigation Homes Stadium,Pukekohe
+6,Sunday,2026-09-06,17:05,North Harbour,Northland,North Harbour Stadium,Albany
+7,Thursday,2026-09-10,19:10,Manawatū,Taranaki,Central Energy Trust Arena,Palmerston North
+7,Friday,2026-09-11,19:10,Otago,Tasman,Forsyth Barr Stadium,Dunedin
+7,Saturday,2026-09-12,14:05,Auckland,Counties Manukau,Eden Park,Auckland
+7,Saturday,2026-09-12,17:05,Northland,Waikato,Semenoff Stadium,Whangārei
+7,Saturday,2026-09-12,19:10,Canterbury,Wellington,One NZ Stadium,Christchurch
+7,Sunday,2026-09-13,14:05,Hawke's Bay,North Harbour,McLean Park,Napier
+7,Sunday,2026-09-13,17:05,Southland,Bay of Plenty,Rugby Park,Invercargill
+8,Thursday,2026-09-17,19:10,Counties Manukau,Otago,Navigation Homes Stadium,Pukekohe
+8,Friday,2026-09-18,19:10,Tasman,Auckland,Trafalgar Park,Nelson
+8,Saturday,2026-09-19,14:05,Bay of Plenty,Hawke's Bay,Tauranga Domain,Tauranga
+8,Saturday,2026-09-19,19:10,Waikato,Manawatū,FMG Stadium Waikato,Hamilton
+8,Saturday,2026-09-19,19:10,Wellington,Northland,HNRY Stadium,Wellington
+8,Sunday,2026-09-20,14:05,North Harbour,Canterbury,North Harbour Stadium,Albany
+8,Sunday,2026-09-20,17:05,Taranaki,Southland,Stadium Taranaki,New Plymouth
+9,Thursday,2026-09-24,19:10,Tasman,Bay of Plenty,Trafalgar Park,Nelson
+9,Friday,2026-09-25,19:10,Auckland,Manawatū,Eden Park,Auckland
+9,Saturday,2026-09-26,14:05,Northland,Counties Manukau,Semenoff Stadium,Whangārei
+9,Saturday,2026-09-26,19:05,Canterbury,Southland,One NZ Stadium,Christchurch
+9,Saturday,2026-09-26,19:10,North Harbour,Otago,North Harbour Stadium,Albany
+9,Sunday,2026-09-27,14:05,Wellington,Waikato,HNRY Stadium,Wellington
+9,Sunday,2026-09-27,17:05,Hawke's Bay,Taranaki,McLean Park,Napier
+10,Thursday,2026-10-01,19:10,Otago,Auckland,Forsyth Barr Stadium,Dunedin
+10,Friday,2026-10-02,19:10,Southland,Northland,Rugby Park,Invercargill
+10,Saturday,2026-10-03,14:05,Manawatū,Canterbury,Central Energy Trust Arena,Palmerston North
+10,Saturday,2026-10-03,17:05,Counties Manukau,Hawke's Bay,Navigation Homes Stadium,Pukekohe
+10,Saturday,2026-10-03,19:10,Waikato,Tasman,FMG Stadium Waikato,Hamilton
+10,Sunday,2026-10-04,14:05,Taranaki,Wellington,Stadium Taranaki,New Plymouth
+10,Sunday,2026-10-04,17:05,Bay of Plenty,North Harbour,Tauranga Domain,Tauranga

@@ -1,0 +1,657 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//edwilde//NPC 2026 Fixtures//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:NPC 2026
+X-WR-CALNAME:NPC 2026
+X-WR-TIMEZONE:Pacific/Auckland
+X-WR-CALDESC:2026 Bunnings NPC fixtures (50th season)
+BEGIN:VTIMEZONE
+TZID:Pacific/Auckland
+BEGIN:STANDARD
+DTSTART:19700405T030000
+RRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=1SU
+TZOFFSETFROM:+1300
+TZOFFSETTO:+1200
+TZNAME:NZST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700927T020000
+RRULE:FREQ=YEARLY;BYMONTH=9;BYDAY=-1SU
+TZOFFSETFROM:+1200
+TZOFFSETTO:+1300
+TZNAME:NZDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:npc2026-r1-e11d2ad3@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260730T191000
+DTEND;TZID=Pacific/Auckland:20260730T211000
+SUMMARY:Waikato v Bay of Plenty
+LOCATION:FMG Stadium Waikato\, Hamilton
+DESCRIPTION:NPC 2026 Round 1 — Waikato v Bay of Plenty
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r1-657b5dd4@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260731T191000
+DTEND;TZID=Pacific/Auckland:20260731T211000
+SUMMARY:Tasman v North Harbour
+LOCATION:Trafalgar Park\, Nelson
+DESCRIPTION:NPC 2026 Round 1 — Tasman v North Harbour
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r1-00f056a9@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260801T140500
+DTEND;TZID=Pacific/Auckland:20260801T160500
+SUMMARY:Counties Manukau v Taranaki
+LOCATION:Navigation Homes Stadium\, Pukekohe
+DESCRIPTION:NPC 2026 Round 1 — Counties Manukau v Taranaki
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r1-419ba94e@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260801T170500
+DTEND;TZID=Pacific/Auckland:20260801T190500
+SUMMARY:Southland v Otago
+LOCATION:Rugby Park\, Invercargill
+DESCRIPTION:NPC 2026 Round 1 — Southland v Otago
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r1-8223ce21@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260801T191000
+DTEND;TZID=Pacific/Auckland:20260801T211000
+SUMMARY:Canterbury v Auckland
+LOCATION:One NZ Stadium\, Christchurch
+DESCRIPTION:NPC 2026 Round 1 — Canterbury v Auckland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r1-abbd6e98@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260802T140500
+DTEND;TZID=Pacific/Auckland:20260802T160500
+SUMMARY:Northland v Manawatū
+LOCATION:Semenoff Stadium\, Whangārei
+DESCRIPTION:NPC 2026 Round 1 — Northland v Manawatū
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r1-566bb5f1@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260802T170500
+DTEND;TZID=Pacific/Auckland:20260802T190500
+SUMMARY:Wellington v Hawke's Bay
+LOCATION:HNRY Stadium\, Wellington
+DESCRIPTION:NPC 2026 Round 1 — Wellington v Hawke's Bay
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r2-ed9df390@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260806T191000
+DTEND;TZID=Pacific/Auckland:20260806T211000
+SUMMARY:North Harbour v Counties Manukau
+LOCATION:North Harbour Stadium\, Albany
+DESCRIPTION:NPC 2026 Round 2 — North Harbour v Counties Manukau
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r2-fc55373a@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260806T191000
+DTEND;TZID=Pacific/Auckland:20260806T211000
+SUMMARY:Taranaki v Waikato
+LOCATION:Stadium Taranaki\, New Plymouth
+DESCRIPTION:NPC 2026 Round 2 — Taranaki v Waikato
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r2-bb07098b@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260808T140500
+DTEND;TZID=Pacific/Auckland:20260808T160500
+SUMMARY:Auckland v Wellington
+LOCATION:Eden Park\, Auckland
+DESCRIPTION:NPC 2026 Round 2 — Auckland v Wellington
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r2-a2e88c03@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260808T170500
+DTEND;TZID=Pacific/Auckland:20260808T190500
+SUMMARY:Bay of Plenty v Northland
+LOCATION:Rotorua International Stadium\, Rotorua
+DESCRIPTION:NPC 2026 Round 2 — Bay of Plenty v Northland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r2-d6e7e9f6@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260808T191000
+DTEND;TZID=Pacific/Auckland:20260808T211000
+SUMMARY:Hawke's Bay v Tasman
+LOCATION:McLean Park\, Napier
+DESCRIPTION:NPC 2026 Round 2 — Hawke's Bay v Tasman
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r2-2dcd64b2@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260809T140500
+DTEND;TZID=Pacific/Auckland:20260809T160500
+SUMMARY:Otago v Canterbury
+LOCATION:Forsyth Barr Stadium\, Dunedin
+DESCRIPTION:NPC 2026 Round 2 — Otago v Canterbury
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r2-0f9a5ce8@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260809T170500
+DTEND;TZID=Pacific/Auckland:20260809T190500
+SUMMARY:Manawatū v Southland
+LOCATION:Central Energy Trust Arena\, Palmerston North
+DESCRIPTION:NPC 2026 Round 2 — Manawatū v Southland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r3-d28bd43e@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260813T191000
+DTEND;TZID=Pacific/Auckland:20260813T211000
+SUMMARY:Wellington v North Harbour
+LOCATION:HNRY Stadium\, Wellington
+DESCRIPTION:NPC 2026 Round 3 — Wellington v North Harbour
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r3-172e1f5b@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260814T191000
+DTEND;TZID=Pacific/Auckland:20260814T211000
+SUMMARY:Northland v Taranaki
+LOCATION:Semenoff Stadium\, Whangārei
+DESCRIPTION:NPC 2026 Round 3 — Northland v Taranaki
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r3-37279371@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260815T140500
+DTEND;TZID=Pacific/Auckland:20260815T160500
+SUMMARY:Canterbury v Bay of Plenty
+LOCATION:One NZ Stadium\, Christchurch
+DESCRIPTION:NPC 2026 Round 3 — Canterbury v Bay of Plenty
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r3-0aa79532@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260815T170500
+DTEND;TZID=Pacific/Auckland:20260815T190500
+SUMMARY:Auckland v Hawke's Bay
+LOCATION:Eden Park\, Auckland
+DESCRIPTION:NPC 2026 Round 3 — Auckland v Hawke's Bay
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r3-57ec2868@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260815T191000
+DTEND;TZID=Pacific/Auckland:20260815T211000
+SUMMARY:Manawatū v Otago
+LOCATION:Central Energy Trust Arena\, Palmerston North
+DESCRIPTION:NPC 2026 Round 3 — Manawatū v Otago
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r3-d656411f@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260816T140500
+DTEND;TZID=Pacific/Auckland:20260816T160500
+SUMMARY:Southland v Waikato
+LOCATION:Rugby Park\, Invercargill
+DESCRIPTION:NPC 2026 Round 3 — Southland v Waikato
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r3-aba23b50@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260816T170500
+DTEND;TZID=Pacific/Auckland:20260816T190500
+SUMMARY:Counties Manukau v Tasman
+LOCATION:Navigation Homes Stadium\, Pukekohe
+DESCRIPTION:NPC 2026 Round 3 — Counties Manukau v Tasman
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r4-d8ea9c8d@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260820T191000
+DTEND;TZID=Pacific/Auckland:20260820T211000
+SUMMARY:Canterbury v Northland
+LOCATION:One NZ Stadium\, Christchurch
+DESCRIPTION:NPC 2026 Round 4 — Canterbury v Northland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r4-a07c5a46@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260821T191000
+DTEND;TZID=Pacific/Auckland:20260821T211000
+SUMMARY:Hawke's Bay v Manawatū
+LOCATION:McLean Park\, Napier
+DESCRIPTION:NPC 2026 Round 4 — Hawke's Bay v Manawatū
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r4-a2b1c501@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260822T130500
+DTEND;TZID=Pacific/Auckland:20260822T150500
+SUMMARY:Tasman v Southland
+LOCATION:Lansdowne Park\, Blenheim
+DESCRIPTION:NPC 2026 Round 4 — Tasman v Southland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r4-de0edc2c@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260822T173500
+DTEND;TZID=Pacific/Auckland:20260822T193500
+SUMMARY:North Harbour v Auckland
+LOCATION:North Harbour Stadium\, Albany
+DESCRIPTION:NPC 2026 Round 4 — North Harbour v Auckland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r4-b20a8e09@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260822T193500
+DTEND;TZID=Pacific/Auckland:20260822T213500
+SUMMARY:Bay of Plenty v Taranaki
+LOCATION:Rotorua International Stadium\, Rotorua
+DESCRIPTION:NPC 2026 Round 4 — Bay of Plenty v Taranaki
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r4-5b3cd963@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260823T140500
+DTEND;TZID=Pacific/Auckland:20260823T160500
+SUMMARY:Waikato v Counties Manukau
+LOCATION:FMG Stadium Waikato\, Hamilton
+DESCRIPTION:NPC 2026 Round 4 — Waikato v Counties Manukau
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r4-8df3b18e@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260823T170500
+DTEND;TZID=Pacific/Auckland:20260823T190500
+SUMMARY:Otago v Wellington
+LOCATION:Forsyth Barr Stadium\, Dunedin
+DESCRIPTION:NPC 2026 Round 4 — Otago v Wellington
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r5-1b2d5ae7@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260827T191000
+DTEND;TZID=Pacific/Auckland:20260827T211000
+SUMMARY:Southland v Hawke's Bay
+LOCATION:Rugby Park\, Invercargill
+DESCRIPTION:NPC 2026 Round 5 — Southland v Hawke's Bay
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r5-1e0f0a5c@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260828T191000
+DTEND;TZID=Pacific/Auckland:20260828T211000
+SUMMARY:Auckland v Bay of Plenty
+LOCATION:Eden Park\, Auckland
+DESCRIPTION:NPC 2026 Round 5 — Auckland v Bay of Plenty
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r5-1f8d2023@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260829T140500
+DTEND;TZID=Pacific/Auckland:20260829T160500
+SUMMARY:Taranaki v Canterbury
+LOCATION:Stadium Taranaki\, New Plymouth
+DESCRIPTION:NPC 2026 Round 5 — Taranaki v Canterbury
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r5-ce170087@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260829T190500
+DTEND;TZID=Pacific/Auckland:20260829T210500
+SUMMARY:Otago v Waikato
+LOCATION:Forsyth Barr Stadium\, Dunedin
+DESCRIPTION:NPC 2026 Round 5 — Otago v Waikato
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r5-5f81ff4f@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260829T191000
+DTEND;TZID=Pacific/Auckland:20260829T211000
+SUMMARY:Manawatū v North Harbour
+LOCATION:Central Energy Trust Arena\, Palmerston North
+DESCRIPTION:NPC 2026 Round 5 — Manawatū v North Harbour
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r5-5edc8927@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260830T140500
+DTEND;TZID=Pacific/Auckland:20260830T160500
+SUMMARY:Wellington v Counties Manukau
+LOCATION:HNRY Stadium\, Wellington
+DESCRIPTION:NPC 2026 Round 5 — Wellington v Counties Manukau
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r5-844d0e27@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260830T170500
+DTEND;TZID=Pacific/Auckland:20260830T190500
+SUMMARY:Northland v Tasman
+LOCATION:Semenoff Stadium\, Whangārei
+DESCRIPTION:NPC 2026 Round 5 — Northland v Tasman
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r6-b5cb578c@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260903T191000
+DTEND;TZID=Pacific/Auckland:20260903T211000
+SUMMARY:Taranaki v Auckland
+LOCATION:Stadium Taranaki\, New Plymouth
+DESCRIPTION:NPC 2026 Round 6 — Taranaki v Auckland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r6-68df2a5c@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260904T191000
+DTEND;TZID=Pacific/Auckland:20260904T211000
+SUMMARY:Hawke's Bay v Otago
+LOCATION:McLean Park\, Napier
+DESCRIPTION:NPC 2026 Round 6 — Hawke's Bay v Otago
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r6-24256395@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260905T140500
+DTEND;TZID=Pacific/Auckland:20260905T160500
+SUMMARY:Bay of Plenty v Manawatū
+LOCATION:Tauranga Domain\, Tauranga
+DESCRIPTION:NPC 2026 Round 6 — Bay of Plenty v Manawatū
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r6-28026cf4@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260905T170500
+DTEND;TZID=Pacific/Auckland:20260905T190500
+SUMMARY:Tasman v Wellington
+LOCATION:Lansdowne Park\, Blenheim
+DESCRIPTION:NPC 2026 Round 6 — Tasman v Wellington
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r6-14cdc88b@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260905T191000
+DTEND;TZID=Pacific/Auckland:20260905T211000
+SUMMARY:Waikato v Canterbury
+LOCATION:FMG Stadium Waikato\, Hamilton
+DESCRIPTION:NPC 2026 Round 6 — Waikato v Canterbury
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r6-f467dc3d@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260906T140500
+DTEND;TZID=Pacific/Auckland:20260906T160500
+SUMMARY:Counties Manukau v Southland
+LOCATION:Navigation Homes Stadium\, Pukekohe
+DESCRIPTION:NPC 2026 Round 6 — Counties Manukau v Southland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r6-7c2b6acc@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260906T170500
+DTEND;TZID=Pacific/Auckland:20260906T190500
+SUMMARY:North Harbour v Northland
+LOCATION:North Harbour Stadium\, Albany
+DESCRIPTION:NPC 2026 Round 6 — North Harbour v Northland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r7-12d9701a@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260910T191000
+DTEND;TZID=Pacific/Auckland:20260910T211000
+SUMMARY:Manawatū v Taranaki
+LOCATION:Central Energy Trust Arena\, Palmerston North
+DESCRIPTION:NPC 2026 Round 7 — Manawatū v Taranaki
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r7-455146ae@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260911T191000
+DTEND;TZID=Pacific/Auckland:20260911T211000
+SUMMARY:Otago v Tasman
+LOCATION:Forsyth Barr Stadium\, Dunedin
+DESCRIPTION:NPC 2026 Round 7 — Otago v Tasman
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r7-3dc34f2e@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260912T140500
+DTEND;TZID=Pacific/Auckland:20260912T160500
+SUMMARY:Auckland v Counties Manukau
+LOCATION:Eden Park\, Auckland
+DESCRIPTION:NPC 2026 Round 7 — Auckland v Counties Manukau
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r7-ea3251f1@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260912T170500
+DTEND;TZID=Pacific/Auckland:20260912T190500
+SUMMARY:Northland v Waikato
+LOCATION:Semenoff Stadium\, Whangārei
+DESCRIPTION:NPC 2026 Round 7 — Northland v Waikato
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r7-76f60d57@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260912T191000
+DTEND;TZID=Pacific/Auckland:20260912T211000
+SUMMARY:Canterbury v Wellington
+LOCATION:One NZ Stadium\, Christchurch
+DESCRIPTION:NPC 2026 Round 7 — Canterbury v Wellington
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r7-1b7067d3@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260913T140500
+DTEND;TZID=Pacific/Auckland:20260913T160500
+SUMMARY:Hawke's Bay v North Harbour
+LOCATION:McLean Park\, Napier
+DESCRIPTION:NPC 2026 Round 7 — Hawke's Bay v North Harbour
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r7-f928b328@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260913T170500
+DTEND;TZID=Pacific/Auckland:20260913T190500
+SUMMARY:Southland v Bay of Plenty
+LOCATION:Rugby Park\, Invercargill
+DESCRIPTION:NPC 2026 Round 7 — Southland v Bay of Plenty
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r8-78f26ec7@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260917T191000
+DTEND;TZID=Pacific/Auckland:20260917T211000
+SUMMARY:Counties Manukau v Otago
+LOCATION:Navigation Homes Stadium\, Pukekohe
+DESCRIPTION:NPC 2026 Round 8 — Counties Manukau v Otago
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r8-fd5628f8@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260918T191000
+DTEND;TZID=Pacific/Auckland:20260918T211000
+SUMMARY:Tasman v Auckland
+LOCATION:Trafalgar Park\, Nelson
+DESCRIPTION:NPC 2026 Round 8 — Tasman v Auckland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r8-a0366240@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260919T140500
+DTEND;TZID=Pacific/Auckland:20260919T160500
+SUMMARY:Bay of Plenty v Hawke's Bay
+LOCATION:Tauranga Domain\, Tauranga
+DESCRIPTION:NPC 2026 Round 8 — Bay of Plenty v Hawke's Bay
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r8-b71cbe9b@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260919T191000
+DTEND;TZID=Pacific/Auckland:20260919T211000
+SUMMARY:Waikato v Manawatū
+LOCATION:FMG Stadium Waikato\, Hamilton
+DESCRIPTION:NPC 2026 Round 8 — Waikato v Manawatū
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r8-8d55fcf4@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260919T191000
+DTEND;TZID=Pacific/Auckland:20260919T211000
+SUMMARY:Wellington v Northland
+LOCATION:HNRY Stadium\, Wellington
+DESCRIPTION:NPC 2026 Round 8 — Wellington v Northland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r8-ae1e1d0d@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260920T140500
+DTEND;TZID=Pacific/Auckland:20260920T160500
+SUMMARY:North Harbour v Canterbury
+LOCATION:North Harbour Stadium\, Albany
+DESCRIPTION:NPC 2026 Round 8 — North Harbour v Canterbury
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r8-2df0fbf0@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260920T170500
+DTEND;TZID=Pacific/Auckland:20260920T190500
+SUMMARY:Taranaki v Southland
+LOCATION:Stadium Taranaki\, New Plymouth
+DESCRIPTION:NPC 2026 Round 8 — Taranaki v Southland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r9-5f1cb91f@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260924T191000
+DTEND;TZID=Pacific/Auckland:20260924T211000
+SUMMARY:Tasman v Bay of Plenty
+LOCATION:Trafalgar Park\, Nelson
+DESCRIPTION:NPC 2026 Round 9 — Tasman v Bay of Plenty
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r9-16fe7422@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260925T191000
+DTEND;TZID=Pacific/Auckland:20260925T211000
+SUMMARY:Auckland v Manawatū
+LOCATION:Eden Park\, Auckland
+DESCRIPTION:NPC 2026 Round 9 — Auckland v Manawatū
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r9-aaad9ea7@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260926T140500
+DTEND;TZID=Pacific/Auckland:20260926T160500
+SUMMARY:Northland v Counties Manukau
+LOCATION:Semenoff Stadium\, Whangārei
+DESCRIPTION:NPC 2026 Round 9 — Northland v Counties Manukau
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r9-ab6864f1@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260926T190500
+DTEND;TZID=Pacific/Auckland:20260926T210500
+SUMMARY:Canterbury v Southland
+LOCATION:One NZ Stadium\, Christchurch
+DESCRIPTION:NPC 2026 Round 9 — Canterbury v Southland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r9-a78e9c07@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260926T191000
+DTEND;TZID=Pacific/Auckland:20260926T211000
+SUMMARY:North Harbour v Otago
+LOCATION:North Harbour Stadium\, Albany
+DESCRIPTION:NPC 2026 Round 9 — North Harbour v Otago
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r9-56dd93b3@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260927T140500
+DTEND;TZID=Pacific/Auckland:20260927T160500
+SUMMARY:Wellington v Waikato
+LOCATION:HNRY Stadium\, Wellington
+DESCRIPTION:NPC 2026 Round 9 — Wellington v Waikato
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r9-6fc523ee@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20260927T170500
+DTEND;TZID=Pacific/Auckland:20260927T190500
+SUMMARY:Hawke's Bay v Taranaki
+LOCATION:McLean Park\, Napier
+DESCRIPTION:NPC 2026 Round 9 — Hawke's Bay v Taranaki
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r10-073a75c0@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20261001T191000
+DTEND;TZID=Pacific/Auckland:20261001T211000
+SUMMARY:Otago v Auckland
+LOCATION:Forsyth Barr Stadium\, Dunedin
+DESCRIPTION:NPC 2026 Round 10 — Otago v Auckland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r10-17d519fc@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20261002T191000
+DTEND;TZID=Pacific/Auckland:20261002T211000
+SUMMARY:Southland v Northland
+LOCATION:Rugby Park\, Invercargill
+DESCRIPTION:NPC 2026 Round 10 — Southland v Northland
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r10-10ee00f4@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20261003T140500
+DTEND;TZID=Pacific/Auckland:20261003T160500
+SUMMARY:Manawatū v Canterbury
+LOCATION:Central Energy Trust Arena\, Palmerston North
+DESCRIPTION:NPC 2026 Round 10 — Manawatū v Canterbury
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r10-ee0d4b06@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20261003T170500
+DTEND;TZID=Pacific/Auckland:20261003T190500
+SUMMARY:Counties Manukau v Hawke's Bay
+LOCATION:Navigation Homes Stadium\, Pukekohe
+DESCRIPTION:NPC 2026 Round 10 — Counties Manukau v Hawke's Bay
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r10-6fbc0a30@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20261003T191000
+DTEND;TZID=Pacific/Auckland:20261003T211000
+SUMMARY:Waikato v Tasman
+LOCATION:FMG Stadium Waikato\, Hamilton
+DESCRIPTION:NPC 2026 Round 10 — Waikato v Tasman
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r10-6379a189@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20261004T140500
+DTEND;TZID=Pacific/Auckland:20261004T160500
+SUMMARY:Taranaki v Wellington
+LOCATION:Stadium Taranaki\, New Plymouth
+DESCRIPTION:NPC 2026 Round 10 — Taranaki v Wellington
+END:VEVENT
+BEGIN:VEVENT
+UID:npc2026-r10-e4b7bc9b@edwilde.github.io
+DTSTAMP:20260723T000000Z
+DTSTART;TZID=Pacific/Auckland:20261004T170500
+DTEND;TZID=Pacific/Auckland:20261004T190500
+SUMMARY:Bay of Plenty v North Harbour
+LOCATION:Tauranga Domain\, Tauranga
+DESCRIPTION:NPC 2026 Round 10 — Bay of Plenty v North Harbour
+END:VEVENT
+END:VCALENDAR
